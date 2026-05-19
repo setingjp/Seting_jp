@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seting Jackpot PanenWD89</title>
+    <style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #334155;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #94a3b8;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            background: linear-gradient(to bottom, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            font-weight: bold;
+            font-style: italic;
+            margin: 0;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 8px rgba(255,255,255,0.1));
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #38bdf8;
+            background-color: rgba(30, 41, 59, 0.9);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        .jackpot-option {
+            display: block;
+            position: relative;
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .jackpot-option:hover {
+            background-color: rgba(45, 55, 72, 0.8);
+            border-color: #64748b;
+        }
+
+        .jackpot-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .option-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 35px;
+        }
+
+        .deposit-text {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .jackpot-text {
+            display: block;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            height: 22px;
+            width: 22px;
+            border: 2px solid #475569;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .jackpot-option input[type="radio"]:checked ~ .checkmark {
+            border-color: #38bdf8;
+            background-color: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+
+        .jackpot-option input[type="radio"]:checked ~ .option-content .jackpot-text {
+            color: #38bdf8;
+        }
+
+        /* Class khusus yang membesarkan tulisan jackpot setelah diproses sukses */
+        .jackpot-option.terproses-sukses .jackpot-text {
+            font-size: 26px !important; /* Ukuran teks jackpot membesar */
+            color: #22c55e !important; /* Berubah warna jadi hijau sukses cerah */
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+        }
+
+        .jackpot-option.terproses-sukses .deposit-text {
+            color: #22c55e !important;
+            font-size: 13px !important;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.5);
+        }
+
+        .btn-submit:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .status-sukses {
+            display: none;
+            text-align: center;
+            color: #22c55e;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 25px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: fadeIn 0.4s ease-in-out;
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Seting Jackpot</h2>
+            <h1>PANENWD89</h1>
+        </div>
+
+        <form id="jackpotForm">
+            <div class="form-group">
+                <label for="userid">USER ID:</label>
+                <input type="text" id="userid" class="input-field" placeholder="Ketik User ID disini..." autocomplete="off" required>
+            </div>
+
+            <div style="margin-top: 20px; margin-bottom: 8px; color: #94a3b8; font-size: 12px; font-weight: bold; letter-spacing: 1px;">PILIH TINGKATAN:</div>
+
+            <label class="jackpot-option">
+                <input type="radio" name="jackpot_setting" value="100-300" required>
+                <div class="option-content">
+                    <div>
+                        <span class="deposit-text">1. Deposit 100-300</span>
+                        <span class="jackpot-text">JACKPOT 1,5jta-3jta</span>
+                    </div>
+                </div>
+                <span class="checkmark"></span>
+            </label>
+
+            <label class="jackpot-option">
+                <input type="radio" name="jackpot_setting" value="400-600">
+                <div class="option-content">
+                    <div>
+                        <span class="deposit-text">2. Deposit 400-600</span>
+                        <span class="jackpot-text">JACKPOT 3,5jta-6jta</span>
+                    </div>
+                </div>
+                <span class="checkmark"></span>
+            </label>
+
+            <label class="jackpot-option">
+                <input type="radio" name="jackpot_setting" value="700-1jt">
+                <div class="option-content">
+                    <div>
+                        <span class="deposit-text">3. Deposit 700-1jta</span>
+                        <span class="jackpot-text">JACKPOT 7jta-10jta</span>
+                    </div>
+                </div>
+                <span class="checkmark"></span>
+            </label>
+
+            <label class="jackpot-option">
+                <input type="radio" name="jackpot_setting" value="1.5jt-2jt">
+                <div class="option-content">
+                    <div>
+                        <span class="deposit-text">4. Deposit 1,5jta-2jta</span>
+                        <span class="jackpot-text">JACKPOT 10,5jta-20jta</span>
+                    </div>
+                </div>
+                <span class="checkmark"></span>
+            </label>
+
+            <button type="submit" id="submitBtn" class="btn-submit">PROSES SYSTEM</button>
+            
+            <div id="statusText" class="status-sukses">SETING JACKPOT BERHASIL</div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('jackpotForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const submitBtn = document.getElementById('submitBtn');
+            const statusText = document.getElementById('statusText');
+            
+            // Mengambil elemen pembungkus opsi yang sedang dicentang oleh user
+            const selectedRadio = document.querySelector('input[name="jackpot_setting"]:checked');
+            const targetOptionContainer = selectedRadio.closest('.jackpot-option');
+
+            // Reset efek besar dari klik sebelumnya jika ada
+            document.querySelectorAll('.jackpot-option').forEach(el => {
+                el.classList.remove('terproses-sukses');
+            });
+            statusText.style.display = "none";
+
+            // Tombol loading memproses sistem
+            submitBtn.disabled = true;
+            submitBtn.innerText = "MEMPROSES SYSTEM...";
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "PROSES SYSTEM";
+
+                // 1. Munculkan teks SETING JACKPOT BERHASIL di bawah
+                statusText.style.display = "block";
+
+                // 2. Ubah tulisan nilai jackpot pilihan menjadi besar dan berwarna hijau fungsional
+                targetOptionContainer.classList.add('terproses-sukses');
+            }, 1500);
+        });
+    </script>
+
+</body>
+</html>
